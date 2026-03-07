@@ -13,9 +13,11 @@ async def process_visitor_upload(data, image, audio):
         image_path = f"images/{data.id}_{data.name}.jpg"
         image_url = await upload_file(image.file, image_path)
 
-    # ✅ Upload audio (mandatory)
-    audio_path = f"audio/{data.id}_{data.name}.m4a"
-    audio_url = await upload_file(audio.file, audio_path)
+    # ✅ Upload audio (optional)
+    audio_url = ""
+    if audio is not None:
+        audio_path = f"audio/{data.id}_{data.name}.m4a"
+        audio_url = await upload_file(audio.file, audio_path)
 
     visitor_data = {
         "id": data.id,

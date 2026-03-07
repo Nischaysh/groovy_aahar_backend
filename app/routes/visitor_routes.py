@@ -21,7 +21,7 @@ async def upload_visitor(
     createdAt: str = Form(...),
     remarks: str = Form(None),
     image: Optional[UploadFile] = File(None),
-    audio: UploadFile = File(...)
+    audio: Optional[UploadFile] = File(None)
 ):
 
     # 🔴 DUPLICATE CHECK
