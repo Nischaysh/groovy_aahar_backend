@@ -1,5 +1,6 @@
 from datetime import datetime
 from app.database.mongodb import visitor_collection
+from app.services.email_service import send_visitor_email
 from app.services.s3_service import upload_file
 
 
@@ -37,5 +38,7 @@ async def process_visitor_upload(data, image, audio):
     result = await visitor_collection.insert_one(visitor_data)
 
     visitor_data["_id"] = str(result.inserted_id)
+
+    await send_visitor_email(data)
 
     return visitor_data
